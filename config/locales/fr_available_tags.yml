@@ -340,8 +340,7 @@ fr:
 
       <pre><code><r&#58;normal><r&#58;if_last>...</r&#58;if_last></r&#58;normal></code></pre>
   
-    navigation:
-      Renders a list of links specified in the @urls@ attribute according to three
+    navigation: "Renders a list of links specified in the @urls@ attribute according to three
       states&#58;
 
       * @normal@ specifies the normal state for the link
@@ -358,13 +357,13 @@ fr:
 
       *Usage&#58;*
 
-      <pre><code><r&#58;navigation urls="[Title&#58; url | Title&#58; url | ...]">
-        <r&#58;normal><a href="<r&#58;url />"><r&#58;title /></a></r&#58;normal>
+      <pre><code><r&#58;navigation urls=\"[Title&#58; url | Title&#58; url | ...]\">
+        <r&#58;normal><a href=\"<r&#58;url />\"><r&#58;title /></a></r&#58;normal>
         <r&#58;here><strong><r&#58;title /></strong></r&#58;here>
-        <r&#58;selected><strong><a href="<r&#58;url />"><r&#58;title /></a></strong></r&#58;selected>
+        <r&#58;selected><strong><a href=\"<r&#58;url />\"><r&#58;title /></a></strong></r&#58;selected>
         <r&#58;between> | </r&#58;between>
       </r&#58;navigation>
-      </code></pre>
+      </code></pre>"
   
     page:
       Causes the tags referring to a page's attributes to refer to the current page.

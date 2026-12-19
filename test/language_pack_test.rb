@@ -25,6 +25,18 @@ class LanguagePackTest < ActionDispatch::IntegrationTest
     assert_operator translations("fr_available_tags.yml")["desc"].size, :>, 40
   end
 
+  test "placeholders are filled in" do
+    flat = ->(hash, path = nil) { hash.flat_map { |k, v| v.is_a?(Hash) ? flat.(v, [path, k].compact.join(".")) : [[[path, k].compact.join("."), v]] } }
+    with_placeholders = flat.(translations).select { |_, v| v.is_a?(String) && v.include?("%{") }
+    assert_operator with_placeholders.size, :>=, 5
+    with_placeholders.each do |key, value|
+      names = value.scan(/%\{(\w+)\}/).flatten.to_h { [_1.to_sym, "<#{_1}>"] }
+      shown = I18n.t(key, locale: :fr, **names)
+      names.each_value { |filled| assert_includes shown, filled, key }
+    end
+    assert_no_match(/\{\{/, File.read(File.join(LOCALES, "fr.yml"), encoding: "UTF-8"))
+  end
+
   test "Radiant offers the language" do
     assert_includes Radiant::AvailableLocales.locales, ["Français", "fr"]
     assert_includes I18n.load_path.map(&:to_s), File.join(LOCALES, "fr.yml")

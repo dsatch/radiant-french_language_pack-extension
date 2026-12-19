@@ -22,9 +22,10 @@ bin/rake radiant:i18n:sync
 
 ## The port
 
-This is the Radiant 1 extension, ported to Rails 8 as a Rails engine. The old extension and its translation files are in `legacy/`. The translations are unchanged, except where today's YAML can't read the old file (see `test/support/old_files.rb`):
+This is the Radiant 1 extension, ported to Rails 8 as a Rails engine. The old extension and its translation files are in `legacy/`. The translations are unchanged, except for what today's Rails can't read (see `test/support/old_files.rb`):
 
 - the date order list is written one item to a line.
 - the help for tags whose text has a line starting with “# ” is put in double quotes.
+- Rails 2's placeholders, such as `{{pages}}`, are written as today's `%{pages}`, so Rails fills them in.
 
 The tests check that, that Radiant offers the language, and that the admin interface is shown in it: `bundle exec rake`.
